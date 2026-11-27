@@ -1,6 +1,7 @@
 import tempfile
 from pathlib import Path
 
+from samples.pair_demo import run_pair_day
 from tests.http_fixture import LocalProof, sample, scenario
 
 
@@ -58,6 +59,7 @@ def main():
     with tempfile.TemporaryDirectory() as directory:
         with LocalProof(Path(directory) / 'demo.sqlite3') as service:
             run_day(service, demonstrate_gap=True)
+            run_pair_day(service)
 
 
 if __name__ == '__main__':

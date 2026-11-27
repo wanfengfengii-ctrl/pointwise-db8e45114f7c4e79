@@ -17,6 +17,12 @@ from edition.releases import release
 from intake.closeout import initialize_intake_closeouts
 from intake.progress import ProgressReport, progress
 from intake.receive import initialize_intake, receive
+from pair.book import IncompletePairSeal, pair_lookup, pair_seal
+from pair.catalog import open_pair
+from pair.closeout import pair_close
+from pair.intake import pair_progress, pair_receive
+from pair.session import pair_apply, pair_observe
+from pair.storage import initialize_pair
 from proof_contract import Problem, canonical, fields
 
 
@@ -28,11 +34,19 @@ _POST = {
     '/receive': (receive, ('claim_id', 'receipt')),
     '/close': (close, ('claim_id', 'close_id')),
     '/seal': (seal, ('book_id', 'claim_id', 'declaration')),
+    '/pair/open': (open_pair, ('pair_id', 'edition_id', 'bench_ids')),
+    '/pair/observe': (pair_observe, ('pair_id', 'bench_id', 'receipt')),
+    '/pair/apply': (pair_apply, ('pair_id', 'bench_id', 'operation_id', 'operation')),
+    '/pair/receive': (pair_receive, ('pair_id', 'receipt')),
+    '/pair/close': (pair_close, ('pair_id', 'bench_id', 'close_id')),
+    '/pair/seal': (pair_seal, ('pair_id', 'book_id', 'declarations')),
 }
-_GET = {'/progress': (progress, 'claim_id'), '/lookup': (lookup, 'book_id')}
+_GET = {'/progress': (progress, 'claim_id'), '/lookup': (lookup, 'book_id'),
+        '/pair/progress': (pair_progress, 'pair_id'),
+        '/pair/lookup': (pair_lookup, 'book_id')}
 _INITIALIZERS = (initialize_artwork, initialize_catalog, initialize_claims, initialize_bench,
                  initialize_receipts, initialize_bench_closeouts, initialize_intake,
-                 initialize_intake_closeouts, initialize_books)
+                 initialize_intake_closeouts, initialize_books, initialize_pair)
 
 
 def _connect(database):
@@ -122,6 +136,8 @@ class ProofRequestHandler(BaseHTTPRequestHandler):
             conn.execute('BEGIN IMMEDIATE' if write else 'BEGIN')
             result = action(conn, **argument)
         if isinstance(result, IncompleteSeal):
+            return 409, {'error': 'incomplete', 'missing_ordinals': result.missing_ordinals}
+        if isinstance(result, IncompletePairSeal):
             return 409, {'error': 'incomplete', 'missing_ordinals': result.missing_ordinals}
         if isinstance(result, ProgressReport):
             result = result.to_json()
