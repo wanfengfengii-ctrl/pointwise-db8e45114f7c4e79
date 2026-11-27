@@ -1,0 +1,41 @@
+{
+  "book_id": "K1",
+  "claim_id": "C1",
+  "edition_id": "Q1",
+  "declaration": {"claim_id": "C1", "edition_id": "Q1", "close_id": "Z1", "last_ordinal": 3},
+  "pages": {
+    "proof": {
+      "edition_id": "Q1", "art_id": "A1", "window": [1, 1, 3, 3], "size": [2, 2],
+      "pitch": 3, "palette": ["灰", "红", "蓝"],
+      "cells": [
+        {"cell": [0, 0], "grid": [1, 1], "paper": [13, 23], "base_color": "灰"},
+        {"cell": [1, 0], "grid": [2, 1], "paper": [16, 23], "base_color": null},
+        {"cell": [0, 1], "grid": [1, 2], "paper": [13, 26], "base_color": "红"},
+        {"cell": [1, 1], "grid": [2, 2], "paper": [16, 26], "base_color": "蓝"}
+      ]
+    },
+    "grid": [
+      {"cell": [0, 0], "color": "蓝", "source": {"kind": "paint", "claim_id": "C1", "operation_id": "B", "ordinal": 1}},
+      {"cell": [1, 0], "color": null, "source": null},
+      {"cell": [0, 1], "color": "红", "source": {"kind": "paper", "art_id": "A1", "grid": [1, 2], "paper": [13, 26]}},
+      {"cell": [1, 1], "color": "蓝", "source": {"kind": "paper", "art_id": "A1", "grid": [2, 2], "paper": [16, 26]}}
+    ]
+  },
+  "receipt_index": [
+    {
+      "claim_id": "C1", "edition_id": "Q1", "operation_id": "B", "ordinal": 1,
+      "operation": {"kind": "paint", "color": "蓝", "cells": [[0, 0]]},
+      "visible": [{"cell": [0, 0], "color": "蓝", "source": {"kind": "paint", "claim_id": "C1", "operation_id": "B", "ordinal": 1}}]
+    },
+    {
+      "claim_id": "C1", "edition_id": "Q1", "operation_id": "R", "ordinal": 2,
+      "operation": {"kind": "paint", "color": "红", "cells": [[0, 0]]},
+      "visible": [{"cell": [0, 0], "color": "红", "source": {"kind": "paint", "claim_id": "C1", "operation_id": "R", "ordinal": 2}}]
+    },
+    {
+      "claim_id": "C1", "edition_id": "Q1", "operation_id": "E", "ordinal": 3,
+      "operation": {"kind": "erase", "cells": [[0, 0]]},
+      "visible": [{"cell": [0, 0], "color": "蓝", "source": {"kind": "paint", "claim_id": "C1", "operation_id": "B", "ordinal": 1}}]
+    }
+  ]
+}
